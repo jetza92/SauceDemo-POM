@@ -35,7 +35,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 1)
-    public void userCanLogIn() throws IOException {
+    public void verifyThatUserCanLogInWithValidCredentials() throws IOException {
 
         validLogIn();
 
@@ -45,7 +45,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 2)
-    public void invalidUsername() {
+    public void verifyThatUserCannotLogInWithInvalidUsername() {
 
         loginPage.inputUsername(invalidUsername);
         loginPage.inputPassword(validPassword);
@@ -56,7 +56,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 3)
-    public void invalidPassword() {
+    public void verifyThatUserCannotLogInWithInvalidPassword() {
 
         loginPage.inputUsername(validUsername);
         loginPage.inputPassword(invalidPassword);
@@ -67,7 +67,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 4)
-    public void emptyUsername() {
+    public void verifyThatUserCannotLogInWithEmptyUsernameField() {
 
         loginPage.inputPassword(validPassword);
         loginPage.clickOnLoginButton();
@@ -77,7 +77,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 5)
-    public void emptyPassword() {
+    public void verifyThatUserCannotLogInWithEmptyPasswordField() {
 
         loginPage.inputUsername(validUsername);
         loginPage.clickOnLoginButton();
@@ -87,7 +87,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 6)
-    public void emptyUsernameAndPassword() {
+    public void verifyThatUserCannotLogInWithEmptyUsernameAndPasswordFields() {
 
         loginPage.clickOnLoginButton();
 
@@ -96,7 +96,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 7)
-    public void lockedOutUser() {
+    public void verifyYhatLockedOutUserCannotLogIn() {
 
         loginPage.inputUsername(lockedOutUser);
         loginPage.inputPassword(validPassword);
