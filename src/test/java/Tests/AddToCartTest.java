@@ -28,7 +28,7 @@ public class AddToCartTest extends BaseTest {
     }
 
     @Test(priority = 1)
-    public void userCanAddToCart() {
+    public void verifyAddToCartFunctionality() {
 
         productsPage.clickAddToCart();
 
